@@ -72,6 +72,10 @@
 - GitHub Releases 检测
 - 静默下载 + 下次启动热替换
 
+## 🖼 运行截图
+
+![主界面](screenshots/home.png)
+
 ---
 
 ## 🚀 快速开始

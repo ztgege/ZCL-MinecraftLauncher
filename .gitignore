@@ -1,0 +1,26 @@
+# ===== .NET / WPF 构建产物 =====
+bin/
+obj/
+publish-fd/
+publish-static/
+*.user
+*.suo
+.vs/
+
+# ===== 运行时数据 =====
+cache/
+logs/
+*.log
+settings.json
+launcher_profiles.json
+
+# ===== IDE =====
+.idea/
+*.sln
+
+# ===== 系统 =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+$RECYCLE.BIN/

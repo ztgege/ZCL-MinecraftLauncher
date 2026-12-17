@@ -1,0 +1,417 @@
+<Application x:Class="ZCL.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose">
+  <Application.Resources>
+    <ResourceDictionary>
+
+      <!-- ============ 主题色（运行时由 ThemeManager 覆写） ============ -->
+      <SolidColorBrush x:Key="Text" Color="#43333C" />
+      <SolidColorBrush x:Key="Text2" Color="#6E5865" />
+      <SolidColorBrush x:Key="Text3" Color="#997F8D" />
+      <SolidColorBrush x:Key="Text4" Color="#B9A3AE" />
+      <SolidColorBrush x:Key="Accent" Color="#EC6E9C" />
+      <SolidColorBrush x:Key="AccentStrong" Color="#E0517F" />
+      <SolidColorBrush x:Key="AccentDark" Color="#C23C69" />
+      <SolidColorBrush x:Key="AccentSoft" Color="#24EC6E9C" />
+      <SolidColorBrush x:Key="AccentBorder" Color="#59EC6E9C" />
+      <SolidColorBrush x:Key="AccentBorderStrong" Color="#8CEC6E9C" />
+      <SolidColorBrush x:Key="AccentBorderSoft" Color="#33EC6E9C" />
+      <SolidColorBrush x:Key="Surface" Color="#E6FFFFFF" />
+      <SolidColorBrush x:Key="Surface2" Color="#F7FFFFFF" />
+      <SolidColorBrush x:Key="Surface3" Color="#FFFFFFFF" />
+      <SolidColorBrush x:Key="Line" Color="#40B86A8E" />
+      <SolidColorBrush x:Key="LineSoft" Color="#26B86A8E" />
+      <SolidColorBrush x:Key="HoverFill" Color="#24B86A8E" />
+      <SolidColorBrush x:Key="InputBg" Color="#B8FFFFFF" />
+      <SolidColorBrush x:Key="Green" Color="#4E9A57" />
+      <SolidColorBrush x:Key="Red" Color="#CB4A42" />
+      <SolidColorBrush x:Key="Blue" Color="#4478C8" />
+      <SolidColorBrush x:Key="ScrollThumb" Color="#59B47896" />
+      <SolidColorBrush x:Key="ScrollThumbHover" Color="#8CB47896" />
+      <Color x:Key="ShadowColor">#A85C7C</Color>
+
+      <LinearGradientBrush x:Key="AppBackground" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F7DFED" Offset="0" />
+        <GradientStop Color="#F0CFDF" Offset="0.52" />
+        <GradientStop Color="#EDD5E5" Offset="1" />
+      </LinearGradientBrush>
+
+      <RadialGradientBrush x:Key="Glow1" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#8CFFAFCD" Offset="0" />
+        <GradientStop Color="#00FFAFCD" Offset="1" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="Glow2" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#80CDAFF0" Offset="0" />
+        <GradientStop Color="#00CDAFF0" Offset="1" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="Glow1Soft" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#8CFFAFCD" Offset="0" />
+        <GradientStop Color="#00FFAFCD" Offset="1" />
+      </RadialGradientBrush>
+      <RadialGradientBrush x:Key="Glow2Soft" GradientOrigin="0.5,0.5" Center="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#80CDAFF0" Offset="0" />
+        <GradientStop Color="#00CDAFF0" Offset="1" />
+      </RadialGradientBrush>
+
+      <!-- 固定粉色渐变（各主题保持一致） -->
+      <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Color="#F291B4" Offset="0" />
+        <GradientStop Color="#E0517F" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="LaunchGradient" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#F58CB1" Offset="0" />
+        <GradientStop Color="#E0517F" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="LaunchGradientRunning" StartPoint="0,0" EndPoint="0.6,1">
+        <GradientStop Color="#9B9298" Offset="0" />
+        <GradientStop Color="#746C72" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AvatarGradient" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Color="#F2A0BE" Offset="0" />
+        <GradientStop Color="#D96A96" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="AvatarMsGradient" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Color="#6AA6DC" Offset="0" />
+        <GradientStop Color="#3574AE" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="LogoTile" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Color="#F58CB1" Offset="0" />
+        <GradientStop Color="#E0517F" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="ProgressFill" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#F291B4" Offset="0" />
+        <GradientStop Color="#E0517F" Offset="1" />
+      </LinearGradientBrush>
+      <LinearGradientBrush x:Key="CloseHoverGradient" StartPoint="0,0" EndPoint="0.7,1">
+        <GradientStop Color="#E06058" Offset="0" />
+        <GradientStop Color="#C03A32" Offset="1" />
+      </LinearGradientBrush>
+
+      <!-- ============ 按钮 ============ -->
+      <Style x:Key="Btn" TargetType="Button">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Padding" Value="14,0" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+        <Setter Property="Background" Value="{DynamicResource Surface2}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource Surface3}" />
+                  <Setter Property="Foreground" Value="{DynamicResource AccentStrong}" />
+                  <Setter Property="BorderBrush" Value="{DynamicResource AccentBorder}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource Surface}" />
+                  <Setter Property="Foreground" Value="{DynamicResource Text2}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="BtnPrimary" TargetType="Button" BasedOn="{StaticResource Btn}">
+        <Setter Property="Background" Value="{DynamicResource PrimaryGradient}" />
+        <Setter Property="BorderBrush" Value="#59FFFFFF" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Opacity" Value="0.94" />
+                  <Setter Property="Foreground" Value="White" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Opacity" Value="0.88" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="BtnSmall" TargetType="Button" BasedOn="{StaticResource Btn}">
+        <Setter Property="Height" Value="27" />
+        <Setter Property="Padding" Value="11,0" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource Surface3}" />
+                  <Setter Property="Foreground" Value="{DynamicResource AccentStrong}" />
+                  <Setter Property="BorderBrush" Value="{DynamicResource AccentBorder}" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter Property="Background" Value="{DynamicResource Surface}" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="BtnSmallPrimary" TargetType="Button" BasedOn="{StaticResource BtnSmall}">
+        <Setter Property="Background" Value="{DynamicResource PrimaryGradient}" />
+        <Setter Property="BorderBrush" Value="#59FFFFFF" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="1" CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Opacity" Value="0.94" />
+                  <Setter Property="Foreground" Value="White" />
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="bd" Property="Opacity" Value="0.88" />
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="BtnDanger" TargetType="Button" BasedOn="{StaticResource BtnSmall}">
+        <Style.Triggers>
+          <Trigger Property="IsMouseOver" Value="True">
+            <Setter Property="Foreground" Value="{DynamicResource Red}" />
+            <Setter Property="BorderBrush" Value="#59CB4A42" />
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+
+      <Style x:Key="BtnGhost" TargetType="Button" BasedOn="{StaticResource Btn}">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource Text3}" />
+      </Style>
+
+      <!-- ============ 输入框 ============ -->
+      <Style x:Key="Input" TargetType="TextBox">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Padding" Value="11,0" />
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="Background" Value="{DynamicResource InputBg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource AccentStrong}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource Accent}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TextBox">
+              <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="1" CornerRadius="10" SnapsToDevicePixels="True">
+                <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBorderStrong}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- ============ 下拉框 ============ -->
+      <Style x:Key="ComboItem" TargetType="ComboBoxItem">
+        <Setter Property="Padding" Value="10,7" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ComboBoxItem">
+              <Border x:Name="bd" Background="Transparent" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                <ContentPresenter />
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource HoverFill}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                  <Setter Property="Foreground" Value="{DynamicResource AccentStrong}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style x:Key="Select" TargetType="ComboBox">
+        <Setter Property="Height" Value="32" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="Foreground" Value="{DynamicResource Text}" />
+        <Setter Property="Background" Value="{DynamicResource InputBg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+        <Setter Property="ItemContainerStyle" Value="{StaticResource ComboItem}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ComboBox">
+              <Grid>
+                <ToggleButton x:Name="Toggle" Focusable="False" ClickMode="Press"
+                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource AncestorType=ComboBox}}">
+                  <ToggleButton.Template>
+                    <ControlTemplate TargetType="ToggleButton">
+                      <Border x:Name="bd" Background="{DynamicResource InputBg}" BorderBrush="{DynamicResource Line}"
+                              BorderThickness="1" CornerRadius="10">
+                        <Grid>
+                          <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                          </Grid.ColumnDefinitions>
+                          <ContentPresenter Grid.Column="0" Margin="11,0,4,0" VerticalAlignment="Center" HorizontalAlignment="Left"
+                                            Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                            ContentTemplate="{Binding SelectionBoxItemTemplate, RelativeSource={RelativeSource AncestorType=ComboBox}}" />
+                          <Path Grid.Column="1" Margin="0,0,11,0" Data="M0,0 L4,4 L8,0" Stroke="{DynamicResource Text3}"
+                                StrokeThickness="1.3" VerticalAlignment="Center" />
+                        </Grid>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBorder}" />
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </ToggleButton.Template>
+                </ToggleButton>
+                <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True"
+                       Focusable="False" PopupAnimation="Fade">
+                  <Border Margin="0,4,0,0" Background="{DynamicResource Surface3}" BorderBrush="{DynamicResource Line}"
+                          BorderThickness="1" CornerRadius="10" Padding="4" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                          MaxHeight="320">
+                    <Border.Effect>
+                      <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.22" Color="#966E50" />
+                    </Border.Effect>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                      <ItemsPresenter />
+                    </ScrollViewer>
+                  </Border>
+                </Popup>
+              </Grid>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- ============ 滚动条 ============ -->
+      <Style x:Key="SlimThumb" TargetType="Thumb">
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Thumb">
+              <Border x:Name="bd" Background="{DynamicResource ScrollThumb}" CornerRadius="5" Margin="3" />
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="bd" Property="Background" Value="{DynamicResource ScrollThumbHover}" />
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Width" Value="10" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ScrollBar">
+              <Grid Background="Transparent">
+                <Track x:Name="PART_Track" IsDirectionReversed="True">
+                  <Track.Thumb>
+                    <Thumb Style="{StaticResource SlimThumb}" />
+                  </Track.Thumb>
+                </Track>
+              </Grid>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+          <Trigger Property="Orientation" Value="Horizontal">
+            <Setter Property="Height" Value="10" />
+            <Setter Property="Width" Value="Auto" />
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="ScrollBar">
+                  <Grid Background="Transparent">
+                    <Track x:Name="PART_Track" IsDirectionReversed="False">
+                      <Track.Thumb>
+                        <Thumb Style="{StaticResource SlimThumb}" />
+                      </Track.Thumb>
+                    </Track>
+                  </Grid>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Trigger>
+        </Style.Triggers>
+      </Style>
+
+      <!-- ============ 进度条 ============ -->
+      <Style x:Key="Bar" TargetType="ProgressBar">
+        <Setter Property="Height" Value="8" />
+        <Setter Property="Minimum" Value="0" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="Background" Value="{DynamicResource InputBg}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource LineSoft}" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ProgressBar">
+              <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                      BorderThickness="1" CornerRadius="5" ClipToBounds="True">
+                <Grid>
+                  <Border x:Name="PART_Track" />
+                  <Border x:Name="PART_Indicator" HorizontalAlignment="Left" Background="{DynamicResource ProgressFill}" CornerRadius="5" />
+                </Grid>
+              </Border>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
